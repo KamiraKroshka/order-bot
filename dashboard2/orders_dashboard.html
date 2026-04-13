@@ -1,0 +1,156 @@
+
+<h2 class="sr-only">Дашборд заказов: 50 заказов на общую сумму 1,329,000 тенге с разбивкой по городам и товарам</h2>
+
+<style>
+.dash{padding:1rem 0;font-family:var(--font-sans)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:1.5rem}
+.m-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem}
+.m-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:6px}
+.m-val{font-size:24px;font-weight:500}
+.m-sub{font-size:12px;color:var(--color-text-secondary);margin-top:4px}
+.section{margin-bottom:1.5rem}
+.section-title{font-size:14px;color:var(--color-text-secondary);margin-bottom:10px;font-weight:500}
+.charts-row{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:1.5rem}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px;font-size:12px;color:var(--color-text-secondary)}
+.legend-row span{display:flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:8px 10px;color:var(--color-text-secondary);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;border-bottom:0.5px solid var(--color-border-tertiary)}
+.tbl td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.badge{display:inline-block;padding:2px 8px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500}
+.b-new{background:var(--color-background-info);color:var(--color-text-info)}
+@media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}.charts-row{grid-template-columns:1fr}}
+</style>
+
+<div class="dash">
+<div class="metrics">
+  <div class="m-card"><div class="m-label">Всего заказов</div><div class="m-val">50</div><div class="m-sub">из mock_orders.json</div></div>
+  <div class="m-card"><div class="m-label">Оборот</div><div class="m-val">1 329 000 ₸</div><div class="m-sub">средний чек 26 580 ₸</div></div>
+  <div class="m-card"><div class="m-label">Крупные заказы</div><div class="m-val">8</div><div class="m-sub">&gt; 50 000 ₸</div></div>
+  <div class="m-card"><div class="m-label">Уникальных клиентов</div><div class="m-val">22</div><div class="m-sub">по телефону</div></div>
+</div>
+
+<div class="charts-row">
+  <div>
+    <div class="section-title">Выручка по товарам</div>
+    <div class="legend-row">
+      <span><span class="legend-dot" style="background:#3266ad"></span>Nova Body 245 000 ₸</span>
+      <span><span class="legend-dot" style="background:#2e8b6e"></span>Nova Slim 252 000 ₸</span>
+      <span><span class="legend-dot" style="background:#b5702e"></span>Nova Fit 234 000 ₸</span>
+      <span><span class="legend-dot" style="background:#914a6e"></span>Nova Lift 264 000 ₸</span>
+      <span><span class="legend-dot" style="background:#73726c"></span>Nova Shape 204 000 ₸</span>
+      <span><span class="legend-dot" style="background:#5a4dbf"></span>Nova Classic 135 000 ₸</span>
+    </div>
+    <div style="position:relative;height:260px"><canvas id="barChart" role="img" aria-label="Столбчатая диаграмма выручки по товарам">Выручка по товарам: Nova Lift 264k, Nova Slim 252k, Nova Body 245k, Nova Fit 234k, Nova Shape 204k, Nova Classic 135k</canvas></div>
+  </div>
+  <div>
+    <div class="section-title">Заказы по городам</div>
+    <div class="legend-row">
+      <span><span class="legend-dot" style="background:#3266ad"></span>Алматы 37</span>
+      <span><span class="legend-dot" style="background:#2e8b6e"></span>Астана 10</span>
+      <span><span class="legend-dot" style="background:#b5702e"></span>Шымкент 1</span>
+    </div>
+    <div style="position:relative;height:260px"><canvas id="doughnut" role="img" aria-label="Круговая диаграмма заказов по городам: Алматы 37, Астана 10, Шымкент 1">Алматы 37, Астана 10, Шымкент 1</canvas></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Выручка по UTM-источникам</div>
+  <div class="legend-row">
+    <span><span class="legend-dot" style="background:#3266ad"></span>instagram 488 000 ₸</span>
+    <span><span class="legend-dot" style="background:#2e8b6e"></span>google 293 000 ₸</span>
+    <span><span class="legend-dot" style="background:#b5702e"></span>referral 223 000 ₸</span>
+    <span><span class="legend-dot" style="background:#914a6e"></span>tiktok 153 000 ₸</span>
+    <span><span class="legend-dot" style="background:#73726c"></span>direct 102 000 ₸</span>
+  </div>
+  <div style="position:relative;height:200px"><canvas id="utmChart" role="img" aria-label="Горизонтальная диаграмма выручки по UTM-источникам">instagram 488k, google 293k, referral 223k, tiktok 153k, direct 102k</canvas></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Топ-10 заказов по сумме</div>
+  <table class="tbl">
+    <thead><tr><th>ID</th><th>Клиент</th><th>Товар</th><th>Сумма</th><th>Город</th><th>Статус</th></tr></thead>
+    <tbody>
+      <tr><td>mock-0025</td><td>Меруерт Жакупова</td><td>Nova Body ×2</td><td style="font-weight:500">70 000 ₸</td><td>Алматы</td><td><span class="badge b-new">new</span></td></tr>
+      <tr><td>mock-0046</td><td>Сабина Асанова</td><td>Nova Body ×2</td><td style="font-weight:500">70 000 ₸</td><td>Алматы</td><td><span class="badge b-new">new</span></td></tr>
+      <tr><td>mock-0044</td><td>Асель Кожахметова</td><td>Nova Lift ×3</td><td style="font-weight:500">66 000 ₸</td><td>Алматы</td><td><span class="badge b-new">new</span></td></tr>
+      <tr><td>mock-0007</td><td>Зарина Байжанова</td><td>Nova Slim ×2</td><td style="font-weight:500">56 000 ₸</td><td>Алматы</td><td><span class="badge b-new">new</span></td></tr>
+      <tr><td>mock-0042</td><td>Жанна Кузнецова</td><td>Nova Slim ×2</td><td style="font-weight:500">56 000 ₸</td><td>Астана</td><td><span class="badge b-new">new</span></td></tr>
+      <tr><td>mock-0030</td><td>Гульмира Токтарова</td><td>Nova Fit ×3</td><td style="font-weight:500">54 000 ₸</td><td>Алматы</td><td><span class="badge b-new">new</span></td></tr>
+      <tr><td>mock-0006</td><td>Малика Сейткали</td><td>Nova Classic ×3</td><td style="font-weight:500">45 000 ₸</td><td>Алматы</td><td><span class="badge b-new">new</span></td></tr>
+      <tr><td>mock-0016</td><td>Жанар Алиева</td><td>Nova Lift ×2</td><td style="font-weight:500">44 000 ₸</td><td>Алматы</td><td><span class="badge b-new">new</span></td></tr>
+      <tr><td>mock-0005</td><td>Нургуль Ахметова</td><td>Nova Fit ×2</td><td style="font-weight:500">36 000 ₸</td><td>Астана</td><td><span class="badge b-new">new</span></td></tr>
+      <tr><td>mock-0022</td><td>Алия Сарсенова</td><td>Nova Fit ×2</td><td style="font-weight:500">36 000 ₸</td><td>Алматы</td><td><span class="badge b-new">new</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div style="margin-top:1rem">
+  <button onclick="sendPrompt('Задеплой этот дашборд на Vercel с подключением к моему Supabase')">Задеплоить на Vercel ↗</button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme:dark)').matches
+const gridC = isDark ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.06)'
+const tickC = isDark ? 'rgba(255,255,255,.45)' : 'rgba(0,0,0,.45)'
+const fmt = v => new Intl.NumberFormat('ru-RU').format(Math.round(v))
+
+new Chart(document.getElementById('barChart'),{
+  type:'bar',
+  data:{
+    labels:['Nova Lift','Nova Slim','Nova Body','Nova Fit','Nova Shape','Nova Classic'],
+    datasets:[{
+      data:[264000,252000,245000,234000,204000,135000],
+      backgroundColor:['#914a6e','#2e8b6e','#3266ad','#b5702e','#73726c','#5a4dbf'],
+      borderRadius:4,
+      borderSkipped:false
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)+' ₸'}}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:tickC,callback:v=>fmt(v)}},
+      y:{grid:{display:false},ticks:{color:tickC,font:{size:12}}}
+    }
+  }
+})
+
+new Chart(document.getElementById('doughnut'),{
+  type:'doughnut',
+  data:{
+    labels:['Алматы','Астана','Шымкент'],
+    datasets:[{data:[37,10,1],backgroundColor:['#3266ad','#2e8b6e','#b5702e'],borderWidth:0}]
+  },
+  options:{
+    cutout:'60%',
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+' заказов'}}}
+  }
+})
+
+new Chart(document.getElementById('utmChart'),{
+  type:'bar',
+  data:{
+    labels:['instagram','google','referral','tiktok','direct'],
+    datasets:[{
+      data:[488000,293000,223000,153000,102000],
+      backgroundColor:['#3266ad','#2e8b6e','#b5702e','#914a6e','#73726c'],
+      borderRadius:4,
+      borderSkipped:false
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)+' ₸'}}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:tickC,callback:v=>fmt(v)}},
+      y:{grid:{display:false},ticks:{color:tickC,font:{size:12}}}
+    }
+  }
+})
+</script>
